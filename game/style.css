@@ -1,0 +1,333 @@
+/* VOIDLANTERN — Harvest the Light
+   style.css — the page chrome around the canvas: the dark void, the HUD bar
+   across the top, the combo meter, and the title / pause / game-over panels.
+   Warm gold on deep indigo, one accent, system fonts only. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #05030d;
+  color: #f5f3ff;
+  font-family: "Trebuchet MS", Verdana, Geneva, sans-serif;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.frame {
+  position: relative;
+  width: min(1280px, 100%);
+  aspect-ratio: 1280 / 800;
+  border: 2px solid #4c1d95;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.35), 0 0 0 1px rgba(253, 230, 138, 0.12);
+  background: #0a0618;
+}
+
+.frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+.hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 20px 0;
+}
+
+.hud-lives {
+  display: flex;
+  gap: 4px;
+  min-width: 110px;
+  padding-top: 6px;
+}
+
+.hud-score-wrap {
+  text-align: center;
+  flex: 1;
+}
+
+.hud-label {
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.hud-score {
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 800;
+  color: #fde68a;
+  text-shadow: 0 0 18px rgba(251, 191, 36, 0.55), 0 2px 0 rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-combo {
+  margin: 6px auto 0;
+  width: 220px;
+  height: 18px;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  border-radius: 9px;
+  background: rgba(10, 6, 24, 0.6);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.hud-combo.active { opacity: 1; }
+
+.hud-combo-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, #f59e0b, #fde68a);
+}
+
+.hud-combo span {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #1e1033;
+  line-height: 18px;
+}
+
+.hud-wave-wrap {
+  text-align: right;
+  min-width: 110px;
+}
+
+.hud-wave {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  color: #e9d5ff;
+  text-shadow: 0 0 14px rgba(139, 92, 246, 0.6), 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.hud-best {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.hud-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.hud-hint {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(245, 243, 255, 0.55);
+}
+
+.hud-buttons {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  background: rgba(10, 6, 24, 0.72);
+  color: #e9d5ff;
+  border: 1px solid #6d28d9;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: 700 12px "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.hud-btn:hover { background: rgba(76, 29, 149, 0.8); color: #fde68a; }
+
+/* ---- overlays ---- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 3, 13, 0.55);
+  pointer-events: auto;
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  text-align: center;
+  max-width: 640px;
+  padding: 34px 44px;
+  background: rgba(10, 6, 24, 0.86);
+  border: 1px solid #6d28d9;
+  border-radius: 14px;
+  box-shadow: 0 0 50px rgba(139, 92, 246, 0.45);
+}
+
+.game-title {
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  text-shadow: 0 0 26px rgba(251, 191, 36, 0.65), 0 3px 0 rgba(0, 0, 0, 0.6);
+}
+
+.game-subtitle {
+  margin-top: 6px;
+  font-size: 19px;
+  letter-spacing: 0.5em;
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.game-blurb {
+  margin: 18px auto 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #ddd6fe;
+  max-width: 520px;
+}
+
+.controls-grid {
+  margin: 20px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 22px;
+  text-align: left;
+  font-size: 14px;
+  color: #e9d5ff;
+}
+
+.controls-grid b { color: #fde68a; }
+
+.risk-note {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: 0.04em;
+}
+
+.big-btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 34px;
+  font: 800 19px "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: 0.1em;
+  color: #1e1033;
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(251, 191, 36, 0.5);
+}
+
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn:active { transform: translateY(1px); }
+
+.small-btn {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 18px;
+  font: 700 13px "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: 0.08em;
+  color: #e9d5ff;
+  background: transparent;
+  border: 1px solid #6d28d9;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.small-btn:hover { border-color: #fbbf24; color: #fde68a; }
+
+.best-line {
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.panel-title {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fde68a;
+  text-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+}
+
+.panel-title.danger {
+  color: #f43f5e;
+  text-shadow: 0 0 22px rgba(244, 63, 94, 0.6);
+}
+
+.final-label {
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.final-score {
+  font-size: 84px;
+  line-height: 1.05;
+  font-weight: 900;
+  color: #fde68a;
+  text-shadow: 0 0 26px rgba(251, 191, 36, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.over-stats {
+  margin-top: 8px;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: #e9d5ff;
+}
+
+.over-stats b { color: #fde68a; }
+
+.foot {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(245, 243, 255, 0.5);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
